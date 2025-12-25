@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GLOW - Cloud Coverage Visualization</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background: #0a0a0a;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+        #canvas-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100vw;
+            height: 100vh;
+        }
+        #controls {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 20px;
+            border-radius: 10px;
+            color: white;
+            max-width: 300px;
+        }
+        h1 {
+            margin: 0 0 10px 0;
+            font-size: 18px;
+            font-weight: 300;
+        }
+        .control-group {
+            margin: 15px 0;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 12px;
+            opacity: 0.8;
+        }
+        input[type="range"] {
+            width: 100%;
+        }
+        .value-display {
+            float: right;
+            font-size: 12px;
+            color: #4CAF50;
+        }
+        #info {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 15px;
+            border-radius: 10px;
+            color: white;
+            font-size: 12px;
+            max-width: 400px;
+        }
+        .legend {
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .gradient-bar {
+            width: 100px;
+            height: 20px;
+            background: linear-gradient(to right, #ff6b35, #f7931e, #fdc500, #84e6f8, #4a90e2);
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <div id="canvas-container"></div>
+
+    <div id="controls">
+        <h1>Cloud Coverage Controls</h1>
+        <div class="control-group">
+            <label>Cloud Density <span class="value-display" id="density-val">75%</span></label>
+            <input type="range" id="density" min="0" max="100" value="75">
+        </div>
+        <div class="control-group">
+            <label>Wind Speed <span class="value-display" id="wind-val">50%</span></label>
+            <input type="range" id="wind" min="0" max="100" value="50">
+        </div>
+        <div class="control-group">
+            <label>Temperature <span class="value-display" id="temp-val">15°C</span></label>
+            <input type="range" id="temperature" min="-20" max="40" value="15">
+        </div>
+        <div class="control-group">
+            <label>Turbulence <span class="value-display" id="turb-val">30%</span></label>
+            <input type="range" id="turbulence" min="0" max="100" value="30">
+        </div>
+    </div>
+
+    <div id="info">
+        <strong>GLOW - Cloud Coverage Visualization</strong>
+        <p>This visualization represents atmospheric conditions using particle systems. Each particle represents cloud moisture, colored by temperature, and animated by wind patterns.</p>
+        <div class="legend">
+            <span>Temperature:</span>
+            <div class="gradient-bar"></div>
+            <span style="font-size: 10px;">Hot → Cold</span>
+        </div>
+    </div>
+
+    <script src="particle.js"></script>
+    <script src="cloudData.js"></script>
+    <script src="sketch.js"></script>
+</body>
+</html>
